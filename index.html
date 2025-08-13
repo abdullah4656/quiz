@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Scorecard</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        /* Question Styles */
+        .question {
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .question.active {
+            display: block;
+        }
+        
+        .question h3 {
+            margin-bottom: 15px;
+        }
+        
+        /* Option Styles */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .option.selected {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #3498db;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Results Page */
+        .results-container {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 20px 0;
+        }
+        
+        .weakest-pillar {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        /* Calendly Widget */
+        .calendly-inline-widget {
+            min-height: 600px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Hidden Class */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Quiz Landing Page -->
+    <div id="quiz-landing">
+        <div class="quiz-container">
+            <h1>Habit Scorecard</h1>
+            <p>Discover which habits are holding you back from sustainable weight loss.</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="question active" id="question1">
+                <h3>1. How consistent are you with eating whole, unprocessed foods?</h3>
+                <div class="options">
+                    <div class="option" data-value="1">Rarely - I mostly eat processed foods</div>
+                    <div class="option" data-value="2">Sometimes - About half of my meals include whole foods</div>
+                    <div class="option" data-value="3">Often - I eat whole foods most of the time</div>
+                    <div class="option" data-value="4">Always - I consistently eat whole, unprocessed foods</div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question" id="question2">
+                <h3>2. How often do you engage in physical activity?</h3>
+                <div class="options">
+                    <div class="option" data-value="1">Rarely - I'm mostly sedentary</div>
+                    <div class="option" data-value="2">Sometimes - I'm active 1-2 times per week</div>
+                    <div class="option" data-value="3">Often - I'm active 3-4 times per week</div>
+                    <div class="option" data-value="4">Always - I'm active 5+ times per week</div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question" id="question3">
+                <h3>3. How consistent is your sleep schedule?</h3>
+                <div class="options">
+                    <div class="option" data-value="1">Rarely - My sleep schedule is very irregular</div>
+                    <div class="option" data-value="2">Sometimes - I get enough sleep about half the time</div>
+                    <div class="option" data-value="3">Often - I usually get 7-8 hours of sleep</div>
+                    <div class="option" data-value="4">Always - I consistently get 7-8 hours at the same time each night</div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question" id="question4">
+                <h3>4. How well do you manage stress?</h3>
+                <div class="options">
+                    <div class="option" data-value="1">Rarely - I feel stressed most of the time</div>
+                    <div class="option" data-value="2">Sometimes - I have some stress management techniques</div>
+                    <div class="option" data-value="3">Often - I usually manage stress well</div>
+                    <div class="option" data-value="4">Always - I consistently manage stress effectively</div>
+                </div>
+            </div>
+            
+            <!-- Lead Capture Form -->
+            <div class="question hidden" id="lead-capture">
+                <h3>Almost done! Please provide your details to see your results</h3>
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button id="prev-btn" disabled>Previous</button>
+                <button id="next-btn">Next</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Page (Initially Hidden) -->
+    <div id="results-page" class="hidden">
+        <div class="results-container">
+            <h1>Your Habit Scorecard Results</h1>
+            <div class="score-display" id="score-display">Your Consistency Score: <span id="score-value">0</span>%</div>
+            <div class="weakest-pillar" id="weakest-pillar-display"></div>
+            <p>Based on your answers, we've identified your biggest opportunity for improvement. Book a free strategy call to discuss how you can improve in this area.</p>
+            
+            <!-- Calendly Inline Widget -->
+          <div class="calendly-inline-widget" data-url="https://calendly.com/noura-schaerer/30min" style="min-width:320px;height:630px;"></div>
+            
+           <p>If the scheduling tool doesn't appear, please <a href="https://calendly.com/noura-schaerer/30min" target="_blank">click here to book your call</a>.</p>
+        </div>
+    </div>
+
+   < <script>
+        // Quiz State
+        const quizState = {
+            currentQuestion: 1,
+            totalQuestions: 4,
+            answers: {
+                nutrition: 0,
+                movement: 0,
+                sleep: 0,
+                stress: 0
+            },
+            firstName: '',
+            email: ''
+        };
+        
+        // DOM Elements
+        const questions = document.querySelectorAll('.question');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const quizLanding = document.getElementById('quiz-landing');
+        const resultsPage = document.getElementById('results-page');
+        const scoreValue = document.getElementById('score-value');
+        const weakestPillarDisplay = document.getElementById('weakest-pillar-display');
+        const firstNameInput = document.getElementById('first-name');
+        const emailInput = document.getElementById('email');
+        
+        // Initialize the quiz
+        function initQuiz() {
+            updateProgressBar();
+            setupOptionSelection();
+            setupNavigation();
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((quizState.currentQuestion - 1) / quizState.totalQuestions) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Setup option selection
+        function setupOptionSelection() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    this.parentNode.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Enable next button
+                    nextBtn.disabled = false;
+                });
+            });
+        }
+        
+        // Setup navigation
+        function setupNavigation() {
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+        }
+        
+        // Go to previous question
+        function goToPreviousQuestion() {
+            if (quizState.currentQuestion > 1) {
+                quizState.currentQuestion--;
+                updateQuestionDisplay();
+                updateProgressBar();
+                
+                // Disable previous button if we're on the first question
+                prevBtn.disabled = quizState.currentQuestion === 1;
+                
+                // Change next button text if we're not on the lead capture
+                if (quizState.currentQuestion <= quizState.totalQuestions) {
+                    nextBtn.textContent = 'Next';
+                }
+            }
+        }
+        
+        // Go to next question
+        function goToNextQuestion() {
+            // Save the answer if we're on a question (not lead capture)
+            if (quizState.currentQuestion <= quizState.totalQuestions) {
+                const selectedOption = document.querySelector(`#question${quizState.currentQuestion} .option.selected`);
+                
+                if (!selectedOption) {
+                    alert('Please select an option before proceeding.');
+                    return;
+                }
+                
+                // Save the answer
+                const value = parseInt(selectedOption.dataset.value);
+                switch(quizState.currentQuestion) {
+                    case 1: quizState.answers.nutrition = value; break;
+                    case 2: quizState.answers.movement = value; break;
+                    case 3: quizState.answers.sleep = value; break;
+                    case 4: quizState.answers.stress = value; break;
+                }
+            }
+            
+            // If we're on the last question, go to lead capture
+            if (quizState.currentQuestion === quizState.totalQuestions) {
+                quizState.currentQuestion++;
+                nextBtn.textContent = 'Get My Results';
+                updateQuestionDisplay();
+                updateProgressBar();
+                prevBtn.disabled = false;
+                return;
+            }
+            
+            // If we're on lead capture, validate and submit
+            if (quizState.currentQuestion > quizState.totalQuestions) {
+                // Validate lead capture form
+                if (!firstNameInput.value.trim() || !emailInput.value.trim()) {
+                    alert('Please fill in all fields before proceeding.');
+                    return;
+                }
+                
+                // Save lead info
+                quizState.firstName = firstNameInput.value.trim();
+                quizState.email = emailInput.value.trim();
+                
+                // Calculate results and show them
+                showResults();
+                return;
+            }
+            
+            // Otherwise, go to next question
+            quizState.currentQuestion++;
+            updateQuestionDisplay();
+            updateProgressBar();
+            
+            // Disable next button until an option is selected
+            nextBtn.disabled = true;
+            
+            // Enable previous button
+            prevBtn.disabled = false;
+        }
+        
+        // Update which question is displayed
+        function updateQuestionDisplay() {
+            questions.forEach((question, index) => {
+                if (index + 1 === quizState.currentQuestion) {
+                    question.classList.add('active');
+                } else {
+                    question.classList.remove('active');
+                }
+            });
+            
+            // Special case for lead capture
+            if (quizState.currentQuestion > quizState.totalQuestions) {
+                document.getElementById('lead-capture').classList.add('active');
+            }
+        }
+        
+        // Calculate habit scorecard
+        function calculateHabitScorecard(answers) {
+            const totalPoints = answers.nutrition + answers.movement + answers.sleep + answers.stress;
+            const consistencyScore = Math.round(((totalPoints - 4) / 12) * 100);
+            
+            let weakestPillar = '';
+            let minScore = 5;
+            
+            if (answers.sleep < minScore) { minScore = answers.sleep; weakestPillar = 'Sleep'; }
+            if (answers.stress <= minScore) { minScore = answers.stress; weakestPillar = 'Stress Management'; }
+            if (answers.nutrition <= minScore) { minScore = answers.nutrition; weakestPillar = 'Nutrition'; }
+            if (answers.movement <= minScore) { minScore = answers.movement; weakestPillar = 'Movement'; }
+            
+            return { score: consistencyScore, weakestPillar: weakestPillar };
+        }
+        
+        // Show results
+        function showResults() {
+            const results = calculateHabitScorecard(quizState.answers);
+            
+            // Update results display
+            scoreValue.textContent = results.score;
+            
+            // Set weakest pillar text based on language
+            let weakestPillarText = '';
+            switch(results.weakestPillar) {
+                case 'Nutrition':
+                    weakestPillarText = 'Your greatest leverage point today is NUTRITION.';
+                    break;
+                case 'Movement':
+                    weakestPillarText = 'Your greatest leverage point today is MOVEMENT.';
+                    break;
+                case 'Sleep':
+                    weakestPillarText = 'Your greatest leverage point today is SLEEP.';
+                    break;
+                case 'Stress Management':
+                    weakestPillarText = 'Your greatest leverage point today is STRESS MANAGEMENT.';
+                    break;
+            }
+            
+            weakestPillarDisplay.textContent = weakestPillarText;
+            
+            // Hide quiz and show results
+            quizLanding.classList.add('hidden');
+            resultsPage.classList.remove('hidden');
+            
+            // Load Calendly widget
+            loadCalendlyWidget();
+        }
+        
+        // Load Calendly widget dynamically
+        function loadCalendlyWidget() {
+            const script = document.createElement('script');
+            script.src = 'https://assets.calendly.com/assets/external/widget.js';
+            script.async = true;
+            document.body.appendChild(script);
+        }
+        
+        // Initialize the quiz when the page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>>
+</body>
+</html>
